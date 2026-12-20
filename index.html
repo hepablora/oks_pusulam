@@ -741,4 +741,30 @@ route();
 })();
 </script>
 </body>
+  <script>
+  (function () {
+    function removeNetlifyBadge() {
+      document.querySelectorAll('*').forEach(function (el) {
+        var tag = (el.tagName || '').toLowerCase();
+        var attrs = Array.from(el.attributes || [])
+          .map(function (a) { return a.name + '=' + a.value; })
+          .join(' ')
+          .toLowerCase();
+        if (
+          tag.indexOf('netlify') !== -1 ||
+          attrs.indexOf('netlify') !== -1 ||
+          (tag === 'iframe' && attrs.indexOf('netlify') !== -1)
+        ) {
+          el.remove();
+        }
+      });
+    }
+    removeNetlifyBadge();
+    new MutationObserver(removeNetlifyBadge).observe(document.documentElement, {
+      childList: true,
+      subtree: true
+    });
+    setInterval(removeNetlifyBadge, 500);
+  })();
+</script>
 </html>
